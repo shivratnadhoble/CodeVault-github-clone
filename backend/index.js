@@ -90,12 +90,25 @@ async function startServer() {
         contentSecurityPolicy: {
             directives: {
                 defaultSrc: ["'self'"],
-                styleSrc: ["'self'", "'unsafe-inline'"],
+                styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+                fontSrc: ["'self'", "https://fonts.gstatic.com"],
                 scriptSrc: ["'self'"],
                 imgSrc: ["'self'", "data:", "https:"],
+                connectSrc: ["'self'", "https:"],
+                frameAncestors: ["'none'"],
             },
         },
-        hsts: process.env.NODE_ENV === "production",
+        // Always enforce HSTS — both dev and production
+        hsts: {
+            maxAge: 63072000,
+            includeSubDomains: true,
+            preload: true,
+        },
+        crossOriginEmbedderPolicy: false, // Allow resources from CDNs
+        crossOriginOpenerPolicy: { policy: "same-origin" },
+        crossOriginResourcePolicy: { policy: "cross-origin" },
+        referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+        xFrameOptions: { action: "deny" },
     }));
 
     // ===== RATE LIMITERS =====
@@ -133,9 +146,11 @@ async function startServer() {
     // ===== CORS =====
     let corsOrigin;
     if (process.env.NODE_ENV === "production") {
-        corsOrigin = process.env.ALLOWED_ORIGINS 
-            ? process.env.ALLOWED_ORIGINS.split(",").filter(o => o.trim())
-            : "*";
+        if (!process.env.ALLOWED_ORIGINS) {
+            console.error("[SECURITY] ALLOWED_ORIGINS env var is not set in production. Refusing to start with wildcard CORS.");
+            process.exit(1);
+        }
+        corsOrigin = process.env.ALLOWED_ORIGINS.split(",").map(o => o.trim()).filter(Boolean);
     } else {
         corsOrigin = ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174"];
     }
