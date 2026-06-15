@@ -1,10 +1,32 @@
 import React, { useState } from "react";
 import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
-import githubMark from "../../assets/github-mark-white.svg";
 import "./auth.css";
 import axios from "axios";
 import API_URL from "../../api";
+
+// ApnaGit brand SVG icon (self-hosted, no third-party branding)
+const ApnaGitIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="logo-login"
+    aria-label="ApnaGit Logo"
+  >
+    <circle cx="12" cy="12" r="11" stroke="#58a6ff" strokeWidth="2" />
+    <path
+      d="M8 8h2v8H8zM14 8h2v8h-2zM10 11.5h4"
+      stroke="#58a6ff"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <circle cx="8" cy="8" r="1.5" fill="#58a6ff" />
+    <circle cx="16" cy="8" r="1.5" fill="#58a6ff" />
+    <circle cx="8" cy="16" r="1.5" fill="#58a6ff" />
+    <circle cx="16" cy="16" r="1.5" fill="#58a6ff" />
+  </svg>
+);
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -35,45 +57,50 @@ const Login = () => {
   return (
     <div className="login-wrapper">
       <div className="login-logo-container">
-        <img src={githubMark} alt="GitHub" className="logo-login" />
+        <ApnaGitIcon />
+        <span className="app-brand-name">ApnaGit</span>
       </div>
       <div className="login-box-wrapper">
         <div className="login-box">
-          <h2>Sign in</h2>
-          <form onSubmit={handleSubmit}>
+          <h1 className="login-heading">Sign in to ApnaGit</h1>
+          <form onSubmit={handleSubmit} id="login-form">
             <div className="form-group">
-              <label className="label">Email or Username</label>
+              <label className="label" htmlFor="login-email">Email or Username</label>
               <input
+                id="login-email"
                 type="text"
                 className="input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email or username"
+                autoComplete="username"
                 required
               />
             </div>
             <div className="form-group">
-              <label className="label">Password</label>
+              <label className="label" htmlFor="login-password">Password</label>
               <input
+                id="login-password"
                 type="password"
                 className="input"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
+                autoComplete="current-password"
                 required
               />
             </div>
-            {error && <div className="error-message">{error}</div>}
-            <button type="submit" className="submit-btn" disabled={loading}>
+            {error && <div className="error-message" role="alert">{error}</div>}
+            <button type="submit" id="login-submit-btn" className="submit-btn" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"}
             </button>
           </form>
         </div>
         <div className="pass-box">
           <p>
-            Don't have an account?{" "}
-            <span className="signup" onClick={() => navigate("/signup")}>
-              Sign up
+            New to ApnaGit?{" "}
+            <span className="signup" onClick={() => navigate("/signup")} role="link" tabIndex={0}>
+              Create an account
             </span>
           </p>
         </div>

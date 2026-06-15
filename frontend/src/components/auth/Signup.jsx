@@ -1,10 +1,32 @@
 import React, { useState } from "react";
 import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
-import githubMark from "../../assets/github-mark-white.svg";
 import "./auth.css";
 import axios from "axios";
 import API_URL from "../../api";
+
+// ApnaGit brand SVG icon (self-hosted, no third-party branding)
+const ApnaGitIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="logo-login"
+    aria-label="ApnaGit Logo"
+  >
+    <circle cx="12" cy="12" r="11" stroke="#58a6ff" strokeWidth="2" />
+    <path
+      d="M8 8h2v8H8zM14 8h2v8h-2zM10 11.5h4"
+      stroke="#58a6ff"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    <circle cx="8" cy="8" r="1.5" fill="#58a6ff" />
+    <circle cx="16" cy="8" r="1.5" fill="#58a6ff" />
+    <circle cx="8" cy="16" r="1.5" fill="#58a6ff" />
+    <circle cx="16" cy="16" r="1.5" fill="#58a6ff" />
+  </svg>
+);
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -41,55 +63,63 @@ const Signup = () => {
 return (
   <div className="login-wrapper">
     <div className="login-logo-container">
-      <img src={githubMark} alt="GitHub" className="logo-login" />
+      <ApnaGitIcon />
+      <span className="app-brand-name">ApnaGit</span>
     </div>
     <div className="login-box-wrapper">
       <div className="login-box">
-        <h2>Sign up</h2>
-        <form onSubmit={handleSubmit}>
+        <h1 className="login-heading">Create your ApnaGit account</h1>
+        <form onSubmit={handleSubmit} id="signup-form">
           <div className="form-group">
-            <label className="label">Name</label>
+            <label className="label" htmlFor="signup-username">Username</label>
             <input
+              id="signup-username"
               type="text"
               className="input"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name"
+              placeholder="Enter your username"
+              autoComplete="username"
               required
             />
           </div>
           <div className="form-group">
-            <label className="label">Email</label>
+            <label className="label" htmlFor="signup-email">Email address</label>
             <input
+              id="signup-email"
               type="email"
               className="input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
+              autoComplete="email"
               required
             />
           </div>
           <div className="form-group">
-            <label className="label">Password</label>
+            <label className="label" htmlFor="signup-password">Password</label>
             <input
+              id="signup-password"
               type="password"
               className="input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a password"
+              placeholder="Create a password (min. 8 characters)"
+              autoComplete="new-password"
+              minLength={8}
               required
             />
           </div>
-          {error && <div className="error-message">{error}</div>}
-          <button type="submit" className="submit-btn" disabled={loading}>
-            {loading ? "Signing up..." : "Sign up"}
+          {error && <div className="error-message" role="alert">{error}</div>}
+          <button type="submit" id="signup-submit-btn" className="submit-btn" disabled={loading}>
+            {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
       </div>
       <div className="pass-box">
         <p>
           Already have an account?{" "}
-          <span className="signup" onClick={() => navigate("/auth")}>
+          <span className="signup" onClick={() => navigate("/auth")} role="link" tabIndex={0}>
             Sign in
           </span>
         </p>

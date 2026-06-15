@@ -5,9 +5,9 @@ const Marketplace = () => {
     const packages = [
         {
             name: "Slack",
-            description: "Bring your code to the conversations you care about with the Slack and GitHub integration.",
+            description: "Bring your code to the conversations you care about with the Slack and ApnaGit integration.",
             category: "Chat",
-            logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Slack_icon_2019.svg/1024px-Slack_icon_2019.svg.png"
+            logo: "https://a.slack-edge.com/80588/marketing/img/icons/icon_slack_hash_colored.png"
         },
         {
              name: "Vercel",
@@ -19,13 +19,13 @@ const Marketplace = () => {
              name: "CircleCI",
              description: "Automate your development process quickly, safely, and at scale.",
              category: "Continuous Integration",
-             logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Circleci-logo-stacked-fb.png/512px-Circleci-logo-stacked-fb.png"
+             logo: "https://avatars.githubusercontent.com/u/1231870?s=200&v=4"
         },
         {
              name: "Sentry",
              description: "Sentry provides self-hosted and cloud-based error monitoring that helps all software teams.",
              category: "Monitoring",
-             logo: "https://images.g2crowd.com/uploads/product/image/large_detail/large_detail_3cf21ccae80dd3f954378f44be645c3d/sentry.png"
+             logo: "https://avatars.githubusercontent.com/u/1396951?s=200&v=4"
         },
         {
             name: "Codecov",
@@ -35,9 +35,9 @@ const Marketplace = () => {
         },
         {
             name: "Jira",
-            description: "Connect GitHub to Jira to keep your projects and repos in sync and your team aligned.",
+            description: "Connect ApnaGit to Jira to keep your projects and repos in sync and your team aligned.",
             category: "Project Management",
-            logo: "https://logowik.com/content/uploads/images/jira3693.jpg"
+            logo: "https://avatars.githubusercontent.com/u/168512?s=200&v=4"
         }
     ];
 
@@ -46,9 +46,9 @@ const Marketplace = () => {
             <Navbar />
             <div style={{ backgroundColor: "#0d1117", minHeight: "100vh", paddingBottom: "60px" }}>
                 <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "40px 20px", display: "flex", flexDirection: "column", gap: "30px", alignItems: "center", textAlign: "center" }}>
-                    <h1 style={{ color: "#f0f6fc", fontSize: "36px", fontWeight: "600", marginTop: "40px" }}>Extend GitHub</h1>
+                    <h1 style={{ color: "#f0f6fc", fontSize: "36px", fontWeight: "600", marginTop: "40px" }}>ApnaGit Marketplace</h1>
                     <p style={{ color: "#8b949e", fontSize: "18px", maxWidth: "600px" }}>
-                        Find tools to improve your workflow. Explore apps, actions, and integrations from the GitHub community.
+                        Find tools to improve your workflow. Explore apps, actions, and integrations from the developer community.
                     </p>
                     <input 
                         type="text" 
