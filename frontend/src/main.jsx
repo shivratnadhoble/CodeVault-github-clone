@@ -1,14 +1,18 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
-import { AuthProvider } from './authContext.jsx'
-import ProjectRoutes from './Routes.jsx';
+import './styles/layout.css'
+import { AuthProvider } from './context/AuthContext.jsx'
+import AppRoutes from './app/AppRoutes.jsx';
+import ErrorBoundary from './components/common/ErrorBoundary.jsx';
 import { BrowserRouter as Router } from 'react-router-dom'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <AuthProvider>
-    <Router>
-      <ProjectRoutes />
-    </Router>
-  </AuthProvider>
+  <ErrorBoundary>
+    <AuthProvider>
+      <Router>
+        <AppRoutes />
+      </Router>
+    </AuthProvider>
+  </ErrorBoundary>
 );

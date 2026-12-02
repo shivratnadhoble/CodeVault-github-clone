@@ -2,31 +2,39 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "Version Control System",
-  "main": "index.js",
+  "main": "src/app.js",
+  "bin": {
+    "cv": "./bin/cv.js"
+  },
   "scripts": {
-    "start": "node index.js start",
-    "dev": "node index.js start"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "shivratna",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
     "bcryptjs": "^3.0.3",
-    "body-parser": "^2.3.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.2",
     "helmet": "^8.2.0",
-    "http": "^0.0.1-security",
     "jsonwebtoken": "^9.0.3",
-    "mongodb": "^7.3.0",
     "mongoose": "^9.7.0",
     "socket.io": "^4.8.3",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1",
     "uuid": "^14.0.0",
     "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }

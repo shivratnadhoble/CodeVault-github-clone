@@ -1,0 +1,205 @@
+#dashboard {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(420px, 2.2fr) minmax(220px, 1fr);
+    align-items: start;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: clamp(20px, 2.5vw, 48px) var(--page-gutter);
+    gap: var(--section-gap);
+}
+
+#dashboard main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+#dashboard aside {
+    min-width: 0;
+}
+
+.dashboard-repo-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media screen and (min-width: 1920px) {
+    .dashboard-repo-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.new-repo-btn {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.new-repo-btn:hover {
+    background-color: var(--accent-green-hover);
+    color: #ffffff;
+}
+
+aside h3 {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    margin: 0 0 14px 0;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 8px;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside ul li {
+    padding: 8px 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    border-bottom: 1px solid var(--border-muted);
+}
+
+aside ul li p {
+    margin: 0;
+}
+
+.repo-link-card {
+    text-decoration: none;
+    display: block;
+}
+
+.suggested-repo {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: clamp(12px, 1.1vw, 18px);
+    height: 100%;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+}
+
+.suggested-repo:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-1px);
+}
+
+.repo-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.suggested-repo h4 {
+    color: var(--accent-blue);
+    font-size: var(--text-base);
+    margin: 0;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.visibility-badge {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.suggested-repo p {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    margin: 6px 0 0 0;
+    line-height: 1.45;
+}
+
+.empty-hint {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+main h2 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+#search input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+#search input:focus {
+    border-color: var(--accent-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.25);
+}
+
+/* Tablet layout */
+@media screen and (max-width: 1120px) {
+    #dashboard {
+        grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    }
+
+    #dashboard main {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .dashboard-suggested {
+        grid-column: 2;
+    }
+
+    .dashboard-events {
+        grid-column: 2;
+    }
+}
+
+/* Mobile layout: show user repositories first */
+@media screen and (max-width: 767px) {
+    #dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboard main {
+        grid-column: 1;
+        grid-row: auto;
+        order: 1;
+    }
+
+    .dashboard-suggested {
+        grid-column: 1;
+        order: 2;
+    }
+
+    .dashboard-events {
+        grid-column: 1;
+        order: 3;
+    }
+}

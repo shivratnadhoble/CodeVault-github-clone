@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   mongodb:
-    image: mongo:latest
+    image: mongo:7
     container_name: vcs-mongodb
     restart: unless-stopped
     ports:
@@ -10,7 +8,12 @@ services:
     volumes:
       - mongodb_data:/data/db
     environment:
-      MONGO_INITDB_DATABASE: githubclone
+      MONGO_INITDB_DATABASE: codevault
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - vcs-network
 
@@ -24,11 +27,13 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
-      - MONGODB_URI=mongodb://mongodb:27017/githubclone
+      - MONGODB_URI=mongodb://mongodb:27017/codevault
       - PORT=3000
-      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost,http://localhost:80,http://localhost:5173}
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     networks:
       - vcs-network
 
@@ -36,6 +41,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
     container_name: vcs-frontend
     restart: unless-stopped
     ports:

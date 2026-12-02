@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -18,23 +18,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install backend dependencies
         working-directory: ./backend
-        run: npm install
+        run: npm ci
 
       - name: Install frontend dependencies
         working-directory: ./frontend
-        run: npm install
+        run: npm ci
 
       - name: Lint backend
         working-directory: ./backend
-        run: npm run lint || true
+        run: npm run lint
+
+      - name: Test backend
+        working-directory: ./backend
+        run: npm test
 
       - name: Lint frontend
         working-directory: ./frontend
-        run: npm run lint || true
+        run: npm run lint
 
       - name: Build frontend
         working-directory: ./frontend
@@ -43,7 +46,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     needs: test
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -70,7 +73,7 @@ jobs:
     needs: docker
     if: github.ref == 'refs/heads/main'
     environment: production
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -79,6 +82,4 @@ jobs:
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
         run: |
-          echo "Add your deployment commands here for Render/Railway/Heroku"
-          # Example for Render:
-          # render deploy --service-id=${{ secrets.RENDER_SERVICE_ID }} --env-id=${{ secrets.RENDER_ENV_ID }}
+          echo "Configure deployment command for your hosting provider"
