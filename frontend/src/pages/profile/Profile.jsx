@@ -199,7 +199,7 @@ const Profile = () => {
           {activeTab === "repos" && (
             <div className="repo-card-wrapper">
               {userRepos.length === 0 ? (
-                <p style={{ color: "#8b949e" }}>No repositories yet.</p>
+                <p style={{ color: "var(--text-muted)" }}>No repositories yet.</p>
               ) : (
                 userRepos.map((repo) => (
                   <Link key={repo._id} to={`/repo/${repo._id}`} className="repo">
@@ -214,7 +214,7 @@ const Profile = () => {
           {activeTab === "starred" && (
             <div className="repo-card-wrapper">
               {starredList.length === 0 ? (
-                <p style={{ color: "#8b949e" }}>No starred repositories yet.</p>
+                <p style={{ color: "var(--text-muted)" }}>No starred repositories yet.</p>
               ) : (
                 starredList.map((repo) => {
                   const repoId = typeof repo === "string" ? repo : repo._id;

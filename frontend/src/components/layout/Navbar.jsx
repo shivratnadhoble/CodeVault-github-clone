@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
+import { useTheme } from "../../context/useTheme";
 import brandLogo from "../../assets/brand-logo.svg";
 import "./navbar.css";
 
 const Navbar = () => {
   const { logout } = useAuth();
+  const { theme, setTheme, themes } = useTheme();
   const navigate = useNavigate();
   const [navSearch, setNavSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,6 +71,20 @@ const Navbar = () => {
           </div>
 
           <div className="navbar-right">
+            <select
+              aria-label="Color theme"
+              title="Switch color theme"
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+              className="nav-theme-select"
+            >
+              {themes.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+
             <Link to="/create" className="nav-icon-link" title="Create repository" aria-label="Create repository" onClick={closeMenu}>
               <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" fill="currentColor">
                 <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
@@ -95,6 +111,21 @@ const Navbar = () => {
                 aria-label="Search repositories"
               />
             </form>
+            <div className="nav-theme-mobile-row">
+              <label htmlFor="mobile-theme-select" className="cv-subtitle">Theme</label>
+              <select
+                id="mobile-theme-select"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+                className="nav-theme-select nav-theme-select--mobile"
+              >
+                {themes.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
             <nav className="nav-links nav-links--mobile" aria-label="Mobile navigation">
               <Link to="/" onClick={closeMenu}>Dashboard</Link>
               <Link to="/repo" onClick={closeMenu}>Repositories</Link>

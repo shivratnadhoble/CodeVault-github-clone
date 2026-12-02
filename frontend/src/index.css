@@ -1,40 +1,46 @@
-:root {
+:root,
+[data-theme="obsidian"] {
   font-family: "Asap", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: dark;
-  color: #e6edf3;
-  background-color: #0c1116;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Fluid multi-device design tokens (320px mobile -> 3840px 4K UHD) */
-  --bg-canvas: #0c1116;
-  --bg-surface: #0d1117;
-  --bg-elevated: #161b22;
-  --bg-inset: #010409;
-  --border-default: #30363d;
-  --border-muted: #21262d;
-  --text-primary: #f0f6fc;
-  --text-secondary: #c9d1d9;
-  --text-muted: #8b949e;
-  --accent-blue: #58a6ff;
-  --accent-green: #238636;
-  --accent-green-hover: #2ea043;
-  --accent-danger: #f85149;
-  --accent-purple: #8957e5;
+  /* Default CodeVault Theme: Midnight Indigo (distinct from GitHub charcoal/green) */
+  --bg-canvas: #0b0e17;
+  --bg-surface: #111625;
+  --bg-elevated: #182034;
+  --bg-inset: #080b13;
+  --border-default: #28334e;
+  --border-muted: #1d263d;
+  --border-hover: #475b88;
+  --text-primary: #f2f5ff;
+  --text-secondary: #cfd9f4;
+  --text-muted: #8a99bf;
+  --accent-blue: #38bdf8;
+  --accent-blue-hover: #7dd3fc;
+  --accent-green: #0d9488;
+  --accent-green-hover: #14b8a6;
+  --accent-danger: #fb7185;
+  --accent-danger-text: #fda4af;
+  --accent-purple: #8b5cf6;
+  --accent-tab: #38bdf8;
+  --badge-closed-bg: #e11d48;
+  --text-success: #2dd4bf;
 
+  /* Fluid multi-device design tokens (320px mobile -> 3840px 4K UHD) */
   --container-max: 1360px;
   --page-gutter: clamp(14px, 2.5vw, 48px);
   --section-gap: clamp(16px, 2vw, 32px);
   --card-padding: clamp(14px, 1.5vw, 28px);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
   --text-xs: clamp(0.75rem, 0.7rem + 0.15vw, 0.95rem);
   --text-sm: clamp(0.82rem, 0.78rem + 0.18vw, 1.05rem);
@@ -42,6 +48,78 @@
   --text-lg: clamp(1.1rem, 1rem + 0.35vw, 1.5rem);
   --text-xl: clamp(1.35rem, 1.2rem + 0.6vw, 2rem);
   --text-2xl: clamp(1.65rem, 1.4rem + 0.9vw, 2.5rem);
+}
+
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --bg-canvas: #081211;
+  --bg-surface: #0e1b19;
+  --bg-elevated: #142623;
+  --bg-inset: #050d0c;
+  --border-default: #22403b;
+  --border-muted: #182e2b;
+  --border-hover: #35635c;
+  --text-primary: #ecfdf5;
+  --text-secondary: #c5e8de;
+  --text-muted: #7aa89e;
+  --accent-blue: #34d399;
+  --accent-blue-hover: #6ee7b7;
+  --accent-green: #059669;
+  --accent-green-hover: #10b981;
+  --accent-danger: #f87171;
+  --accent-danger-text: #fca5a5;
+  --accent-purple: #6366f1;
+  --accent-tab: #34d399;
+  --badge-closed-bg: #dc2626;
+  --text-success: #34d399;
+}
+
+[data-theme="sunset"] {
+  color-scheme: dark;
+  --bg-canvas: #130f18;
+  --bg-surface: #1b1523;
+  --bg-elevated: #251d30;
+  --bg-inset: #0d0a11;
+  --border-default: #3d2f4f;
+  --border-muted: #2d223b;
+  --border-hover: #5b4675;
+  --text-primary: #fdf7ff;
+  --text-secondary: #e4d4f4;
+  --text-muted: #a690bd;
+  --accent-blue: #fbbf24;
+  --accent-blue-hover: #fde68a;
+  --accent-green: #d97706;
+  --accent-green-hover: #f59e0b;
+  --accent-danger: #fb7185;
+  --accent-danger-text: #fda4af;
+  --accent-purple: #c084fc;
+  --accent-tab: #fbbf24;
+  --badge-closed-bg: #e11d48;
+  --text-success: #fbbf24;
+}
+
+[data-theme="daylight"] {
+  color-scheme: light;
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-inset: #ffffff;
+  --border-default: #cbd5e1;
+  --border-muted: #e2e8f0;
+  --border-hover: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-blue: #0284c7;
+  --accent-blue-hover: #0369a1;
+  --accent-green: #0d9488;
+  --accent-green-hover: #0f766e;
+  --accent-danger: #dc2626;
+  --accent-danger-text: #b91c1c;
+  --accent-purple: #7c3aed;
+  --accent-tab: #0284c7;
+  --badge-closed-bg: #dc2626;
+  --text-success: #0f766e;
 }
 
 /* 1080p / Large Desktop */
@@ -85,6 +163,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-secondary);
   font-size: var(--text-base);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #root {
@@ -101,7 +180,7 @@ a {
 }
 
 a:hover {
-  color: #79c0ff;
+  color: var(--accent-blue-hover);
 }
 
 button,
@@ -137,7 +216,6 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Touch-friendly minimum tap targets on touch devices and small screens */
 @media (pointer: coarse), screen and (max-width: 767px) {
   button,
   .cv-btn,

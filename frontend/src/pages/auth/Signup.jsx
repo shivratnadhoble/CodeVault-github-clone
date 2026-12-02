@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../../context/useAuth";
+import { useTheme } from "../../context/useTheme";
 import { useNavigate } from "react-router-dom";
 import brandLogo from "../../assets/brand-logo.svg";
 import "./auth.css";
@@ -13,6 +14,7 @@ const Signup = () => {
   const [error, setError] = useState("");
 
   const { setCurrentUser } = useAuth();
+  const { theme, setTheme, themes } = useTheme();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -45,6 +47,20 @@ const Signup = () => {
 
   return (
     <div className="login-wrapper">
+      <div className="auth-theme-bar">
+        <select
+          aria-label="Color theme"
+          value={theme}
+          onChange={(e) => setTheme(e.target.value)}
+          className="auth-theme-select"
+        >
+          {themes.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="login-logo-container">
         <img src={brandLogo} alt="CodeVault" className="logo-login" />
       </div>

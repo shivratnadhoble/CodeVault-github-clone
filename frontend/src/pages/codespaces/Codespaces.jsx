@@ -129,7 +129,7 @@ const Codespaces = () => {
                             {codespaces.map((cs) => (
                                 <div key={cs._id} className="cv-card cv-row-between">
                                     <div className="cv-row" style={{ gap: "14px", flex: "1 1 260px", minWidth: 0 }}>
-                                        <div style={{ width: "10px", height: "10px", borderRadius: "50%", flexShrink: 0, backgroundColor: cs.status === "Active" ? "#3fb950" : "#8b949e", boxShadow: cs.status === "Active" ? "0 0 6px #3fb950" : "none" }}></div>
+                                        <div style={{ width: "10px", height: "10px", borderRadius: "50%", flexShrink: 0, backgroundColor: cs.status === "Active" ? "var(--text-success)" : "var(--text-muted)", boxShadow: cs.status === "Active" ? "0 0 6px var(--text-success)" : "none" }}></div>
                                         <div style={{ minWidth: 0 }}>
                                             <div className="cv-row" style={{ marginBottom: "4px" }}>
                                                 <span style={{ color: "var(--accent-blue)", fontSize: "var(--text-base)", fontWeight: "600", wordBreak: "break-word" }}>{cs.name}</span>

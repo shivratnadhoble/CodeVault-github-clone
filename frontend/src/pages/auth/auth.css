@@ -8,6 +8,23 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
+}
+
+.auth-theme-bar {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+}
+
+.auth-theme-select {
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: var(--text-xs);
+    cursor: pointer;
 }
 
 .login-logo-container {
@@ -82,7 +99,7 @@
 }
 
 .input::placeholder {
-    color: #6e7681;
+    color: var(--text-muted);
 }
 
 .input:hover {
@@ -148,8 +165,8 @@
 .error-message {
     padding: 10px 12px;
     border-radius: var(--radius-sm);
-    background-color: rgba(248, 81, 73, 0.12);
+    background-color: rgba(251, 113, 133, 0.12);
     border: 1px solid var(--accent-danger);
-    color: #ff7b72;
+    color: var(--accent-danger-text);
     font-size: var(--text-xs);
 }

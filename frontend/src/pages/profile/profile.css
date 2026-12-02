@@ -41,7 +41,7 @@
 .profile-tab-btn.active {
     color: var(--text-primary);
     font-weight: 600;
-    border-bottom-color: #f78166;
+    border-bottom-color: var(--accent-tab);
 }
 
 .profile-page-wrapper {
@@ -49,7 +49,7 @@
     align-items: flex-start;
     gap: var(--section-gap);
     min-height: calc(100vh - 120px);
-    color: whitesmoke;
+    color: var(--text-primary);
     width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
@@ -95,7 +95,7 @@
 }
 
 .follow-btn {
-    background-color: #21262d;
+    background-color: var(--bg-elevated);
     border: 1px solid var(--border-default);
     width: 100%;
     max-width: 260px;
@@ -214,18 +214,18 @@
 .settings-success {
     padding: 8px 12px;
     border-radius: var(--radius-sm);
-    background-color: rgba(35, 134, 54, 0.15);
+    background-color: rgba(13, 148, 136, 0.15);
     border: 1px solid var(--accent-green);
-    color: #3fb950;
+    color: var(--text-success);
     font-size: var(--text-sm);
 }
 
 .settings-error {
     padding: 8px 12px;
     border-radius: var(--radius-sm);
-    background-color: rgba(248, 81, 73, 0.15);
+    background-color: rgba(251, 113, 133, 0.15);
     border: 1px solid var(--accent-danger);
-    color: #ff7b72;
+    color: var(--accent-danger-text);
     font-size: var(--text-sm);
 }
 

@@ -57,7 +57,7 @@
 }
 
 .cv-card--interactive:hover {
-  border-color: #8b949e;
+  border-color: var(--border-hover);
   transform: translateY(-1px);
 }
 
@@ -223,7 +223,7 @@
 }
 
 .cv-badge--closed {
-  background-color: #da3633;
+  background-color: var(--badge-closed-bg);
   border-color: transparent;
   color: #ffffff;
 }
@@ -267,9 +267,9 @@
 .cv-alert-error {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background-color: rgba(248, 81, 73, 0.12);
+  background-color: rgba(251, 113, 133, 0.12);
   border: 1px solid var(--accent-danger);
-  color: #ff7b72;
+  color: var(--accent-danger-text);
   font-size: var(--text-sm);
 }
 
