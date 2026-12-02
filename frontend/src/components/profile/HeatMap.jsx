@@ -3,33 +3,33 @@ import HeatMap from "@uiw/react-heat-map";
 import { useTheme } from "../../context/useTheme";
 
 const THEME_HEATMAP_COLORS = {
-    obsidian: {
-        0: "#182034",
-        1: "#134e4a",
-        2: "#0f766e",
-        4: "#14b8a6",
-        6: "#2dd4bf",
-    },
-    aurora: {
-        0: "#142623",
-        1: "#064e3b",
-        2: "#047857",
-        4: "#10b981",
-        6: "#34d399",
-    },
-    sunset: {
-        0: "#251d30",
-        1: "#78350f",
-        2: "#b45309",
-        4: "#f59e0b",
-        6: "#fbbf24",
-    },
-    daylight: {
+    azure: {
         0: "#e2e8f0",
+        1: "#bfdbfe",
+        2: "#60a5fa",
+        4: "#2563eb",
+        6: "#1d4ed8",
+    },
+    frost: {
+        0: "#dbeafe",
         1: "#bae6fd",
         2: "#38bdf8",
         4: "#0284c7",
         6: "#0369a1",
+    },
+    cobalt: {
+        0: "#e2e8f0",
+        1: "#c7d2fe",
+        2: "#818cf8",
+        4: "#1e40af",
+        6: "#1e3a8a",
+    },
+    navy: {
+        0: "#16243d",
+        1: "#1e3a8a",
+        2: "#2563eb",
+        4: "#38bdf8",
+        6: "#7dd3fc",
     },
 };
 
@@ -70,7 +70,7 @@ const HeatMapProfile = ({ repositories = [] }) => {
         };
     }, [repositories]);
 
-    const panelColors = THEME_HEATMAP_COLORS[theme] || THEME_HEATMAP_COLORS.obsidian;
+    const panelColors = THEME_HEATMAP_COLORS[theme] || THEME_HEATMAP_COLORS.azure;
 
     return (
         <div className="cv-surface-card" style={{ overflowX: "auto" }}>

@@ -1,7 +1,7 @@
 .navbar {
     background-color: var(--bg-inset);
     border-bottom: 1px solid var(--border-default);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--shadow-nav);
     z-index: 100;
     position: sticky;
     top: 0;

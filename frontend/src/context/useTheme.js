@@ -1,10 +1,10 @@
 import { createContext, useContext } from "react";
 
 export const THEMES = [
-  { id: "obsidian", label: "Midnight Indigo" },
-  { id: "aurora", label: "Emerald Slate" },
-  { id: "sunset", label: "Warm Amber" },
-  { id: "daylight", label: "Crisp Light" },
+  { id: "azure", label: "Crisp Azure (White & Blue)" },
+  { id: "frost", label: "Sky Frost" },
+  { id: "cobalt", label: "Cobalt Minimal" },
+  { id: "navy", label: "Midnight Navy (Dark)" },
 ];
 
 export const ThemeContext = createContext(null);

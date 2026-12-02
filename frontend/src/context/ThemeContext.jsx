@@ -6,7 +6,7 @@ const STORAGE_KEY = "cv-theme";
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return THEMES.some((t) => t.id === saved) ? saved : "obsidian";
+    return THEMES.some((t) => t.id === saved) ? saved : "azure";
   });
 
   useEffect(() => {

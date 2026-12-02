@@ -321,7 +321,7 @@ const RepoDetail = () => {
                                     <button
                                         onClick={handleToggleStar}
                                         className="cv-btn"
-                                        style={{ color: starred ? "#e3b341" : "var(--text-secondary)" }}
+                                        style={{ color: starred ? "#d97706" : "var(--text-secondary)" }}
                                     >
                                         {starred ? "★ Starred" : "☆ Star"}
                                     </button>
